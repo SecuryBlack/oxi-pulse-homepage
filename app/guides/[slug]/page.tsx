@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/marketing/Navbar";
 import { Footer } from "@/components/marketing/Footer";
 import { guides, getGuide, renderMarkdown } from "@/lib/guides";
+import { pageMetadata } from "@/lib/seo";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 
 // Rendered on request, not prerendered: the Cloudflare deploy has no incremental
@@ -14,11 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = guides.find((g) => g.slug === slug);
   if (!guide) return {};
-  return {
-    title: `Send host metrics to ${guide.name} with OxiPulse`,
-    description: `Ship Linux and Windows server metrics (CPU, memory, disk, network) to ${guide.name} over OpenTelemetry. ${guide.summary}`,
-    alternates: { canonical: `/guides/${slug}/` },
-  };
+  return pageMetadata(
+    `Send host metrics to ${guide.name} with OxiPulse`,
+    `Ship Linux and Windows server metrics (CPU, memory, disk, network) to ${guide.name} over OpenTelemetry. ${guide.summary}`,
+    `/guides/${slug}/`,
+  );
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {

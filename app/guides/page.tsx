@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/marketing/Navbar";
 import { Footer } from "@/components/marketing/Footer";
 import { guides } from "@/lib/guides";
+import { pageMetadata } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Backend guides — OxiPulse",
-  description: "Send server metrics from OxiPulse to SigNoz, OpenObserve, Uptrace, VictoriaMetrics or Prometheus over OpenTelemetry. OpenObserve, Uptrace and VictoriaMetrics are tested end to end in CI.",
-  alternates: { canonical: "/guides/" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Backend guides — OxiPulse",
+  "Send server metrics from OxiPulse to SigNoz, OpenObserve, Uptrace, VictoriaMetrics or Prometheus over OpenTelemetry. OpenObserve, Uptrace and VictoriaMetrics are tested end to end in CI.",
+  "/guides/",
+);
 
 export default function GuidesPage() {
   return (
