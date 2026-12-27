@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
 import { activeAgentConfig } from "@/config/agent.config";
 import { Analytics } from "@/components/Analytics";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://oxipulse.dev"),
-  title: `${activeAgentConfig.name}: ${activeAgentConfig.tagline}`,
-  description: activeAgentConfig.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: activeAgentConfig.name,
-    title: `${activeAgentConfig.name}: ${activeAgentConfig.tagline}`,
-    description: activeAgentConfig.description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: activeAgentConfig.productTitle }],
+  ...pageMetadata(`${activeAgentConfig.name}: ${activeAgentConfig.tagline}`, activeAgentConfig.description, "/"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: activeAgentConfig.name,
+  authors: [{ name: "SecuryBlack", url: "https://securyblack.com" }],
+  publisher: "SecuryBlack",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
 export default function RootLayout({
